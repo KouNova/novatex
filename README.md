@@ -27,7 +27,7 @@ On Debian and Ubuntu, `texlive-full` provides all of them.
 ## Installation
 
 ```bash
-git clone <repository-url> nova
+git clone https://github.com/KouNova/novatex.git nova
 cd nova
 ./install.sh
 ```
