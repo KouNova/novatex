@@ -1,0 +1,103 @@
+% novatex.sty: part of the Nova LaTeX classes and packages
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, version 1.3c or (at your option) any later
+% version: https://www.latex-project.org/lppl.txt
+% LPPL maintenance status: maintained. Current Maintainer: Nova
+% This work consists of the files listed in MANIFEST.txt.
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{novatex}[2027/01/01 Optional bundle of general-purpose packages]
+% Loads the packages listed in the README. Options:
+%   <language>  any babel language (for example spanish); without it, English
+%   science     also loads novascience
+%   extras      also loads novaextras
+%   colors      also loads novacolors
+% It does not call \makeindex, \printindex, \addbibresource or \printbibliography.
+
+% Language helper (same definition as in novastyle; used when no Nova class is loaded)
+\edef\nova@es@a{\detokenize{spanish}}
+\edef\nova@es@b{\detokenize{mexican}}
+\providecommand{\nova@if@es}[2]{%
+  \ifdefined\languagename
+    \edef\nova@lang{\expandafter\detokenize\expandafter{\languagename}}%
+    \ifx\nova@lang\nova@es@a #1\else\ifx\nova@lang\nova@es@b #1\else #2\fi\fi
+  \else #2\fi}
+
+\newif\ifnova@science
+\newif\ifnova@extras
+\newif\ifnova@colors
+\gdef\nova@langs{}
+\DeclareOption{science}{\nova@sciencetrue}
+\DeclareOption{extras}{\nova@extrastrue}
+\DeclareOption{colors}{\nova@colorstrue}
+\DeclareOption*{%
+  \ifx\nova@langs\@empty
+    \xdef\nova@langs{\CurrentOption}%
+  \else
+    \xdef\nova@langs{\nova@langs,\CurrentOption}%
+  \fi}
+\ProcessOptions\relax
+
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\RequirePackage[T1]{fontenc}
+
+% babel, only if a language was requested
+\ifx\nova@langs\@empty\else
+  \edef\nova@tmp{\noexpand\in@{spanish}{\nova@langs}}\nova@tmp
+  \ifin@
+    \xdef\nova@langs{\nova@langs,es-tabla,es-lcroman}%
+  \fi
+  \edef\nova@tmp{\noexpand\RequirePackage[\nova@langs]{babel}}\nova@tmp
+  \ifin@
+    \AtBeginDocument{\decimalpoint}%
+  \fi
+\fi
+
+\RequirePackage{microtype}
+\microtypesetup{expansion=false}
+
+% Mathematics
+\RequirePackage{amsmath,amssymb,mathtools,mathrsfs}
+
+% Tables
+\RequirePackage{booktabs,makecell,multirow,xltabular}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% Figures and captions
+\RequirePackage{graphicx}
+\graphicspath{{images/}}
+\RequirePackage{float,caption,subcaption}
+
+% Lists
+\RequirePackage{enumitem}
+\setlist[itemize,1]{label=$\bullet$}
+\setlist[enumerate,1]{label=\arabic*.}
+\setlist[enumerate,2]{label=\alph*.}
+\setlist[enumerate,3]{label=\Roman*.}
+
+% Links and references
+\RequirePackage{hyperref}
+\RequirePackage[nameinlink]{cleveref}
+\creflabelformat{equation}{#2\textup{#1}#3}
+\RequirePackage{xurl}
+\AtBeginDocument{%
+  \nova@if@es{%
+    \crefname{equation}{Ec.}{Ecs.}\Crefname{equation}{Ec.}{Ecs.}%
+    \crefname{table}{tabla}{tablas}\Crefname{table}{Tabla}{Tablas}%
+  }{%
+    \crefname{equation}{Eq.}{Eqs.}\Crefname{equation}{Eq.}{Eqs.}%
+  }}
+
+% Quotes, bibliography and index (commands to use them are left to the document)
+\RequirePackage{csquotes}
+\RequirePackage[backend=biber,style=numeric,sorting=nyt,backref=true]{biblatex}
+\RequirePackage[noautomatic]{imakeidx}
+\indexsetup{othercode=\small}
+
+\ifnova@science\RequirePackage{novascience}\fi
+\ifnova@extras\RequirePackage{novaextras}\fi
+\ifnova@colors\RequirePackage{novacolors}\fi
+
+\endinput

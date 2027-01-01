@@ -1,0 +1,10 @@
+Files that make up the Nova work:
+editor/novamath-preview.tex
+install.sh
+tex/latex/nova/novacolors.sty
+tex/latex/nova/novacompact.cls
+tex/latex/nova/novaextras.sty
+tex/latex/nova/novareport.cls
+tex/latex/nova/novascience.sty
+tex/latex/nova/novastyle.sty
+tex/latex/nova/novatex.sty

@@ -1,0 +1,119 @@
+% novascience.sty: part of the Nova LaTeX classes and packages
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, version 1.3c or (at your option) any later
+% version: https://www.latex-project.org/lppl.txt
+% LPPL maintenance status: maintained. Current Maintainer: Nova
+% This work consists of the files listed in MANIFEST.txt.
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{novascience}[2027/01/01 Units, symbols, circuits, chemistry and theorem environments]
+% Loads: amsmath, amssymb, xcolor, siunitx, mhchem, circuitikz, starfont, braket, gensymb.
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\RequirePackage{amsmath,amssymb,xcolor}
+\RequirePackage{siunitx}
+\sisetup{output-decimal-marker={.}, group-separator={\,}, group-minimum-digits=4}
+\RequirePackage[version=4]{mhchem}
+\RequirePackage{circuitikz}
+\RequirePackage{starfont}
+\RequirePackage{braket}
+\RequirePackage{gensymb}
+
+% Language helper (same definition as in novastyle; used when no Nova class is loaded)
+\edef\nova@es@a{\detokenize{spanish}}
+\edef\nova@es@b{\detokenize{mexican}}
+\providecommand{\nova@if@es}[2]{%
+  \ifdefined\languagename
+    \edef\nova@lang{\expandafter\detokenize\expandafter{\languagename}}%
+    \ifx\nova@lang\nova@es@a #1\else\ifx\nova@lang\nova@es@b #1\else #2\fi\fi
+  \else #2\fi}
+
+% circuitikz and babel shorthands
+\AtBeginDocument{%
+  \@ifpackageloaded{babel}{\usetikzlibrary{babel}}{}}
+
+% Extra units for siunitx
+\DeclareSIUnit{\solarmass}{\ensuremath{\mathrm{M}_{\odot}}}
+\DeclareSIUnit{\year}{yr}
+\DeclareSIUnit{\parsec}{pc}
+\DeclareSIUnit{\erg}{erg}
+\DeclareSIUnit{\sr}{sr}
+\DeclareSIUnit{\mag}{mag}
+
+% Astronomical symbols
+\DeclareSymbolFont{starfontsym}{OT1}{sts}{m}{n}
+\DeclareMathSymbol{\mathSun}{\mathord}{starfontsym}{115}
+\DeclareMathSymbol{\mathMercury}{\mathord}{starfontsym}{102}
+\DeclareMathSymbol{\mathVenus}{\mathord}{starfontsym}{103}
+\DeclareMathSymbol{\mathTerra}{\mathord}{starfontsym}{76}
+\DeclareMathSymbol{\mathvarTerra}{\mathord}{starfontsym}{108}
+\DeclareMathSymbol{\mathMoon}{\mathord}{starfontsym}{100}
+\DeclareMathSymbol{\mathvarMoon}{\mathord}{starfontsym}{97}
+\DeclareMathSymbol{\mathMars}{\mathord}{starfontsym}{104}
+\DeclareMathSymbol{\mathJupiter}{\mathord}{starfontsym}{106}
+\DeclareMathSymbol{\mathSaturn}{\mathord}{starfontsym}{83}
+\DeclareMathSymbol{\mathUranus}{\mathord}{starfontsym}{70}
+\DeclareMathSymbol{\mathvarUranus}{\mathord}{starfontsym}{65}
+\DeclareMathSymbol{\mathNeptune}{\mathord}{starfontsym}{71}
+\DeclareMathSymbol{\mathPluto}{\mathord}{starfontsym}{74}
+\DeclareMathSymbol{\mathvarPluto}{\mathord}{starfontsym}{72}
+
+% Unit vectors
+\newcommand{\ui}{\hat{\imath}}
+\newcommand{\uj}{\hat{\jmath}}
+\newcommand{\uk}{\hat{k}}
+\newcommand{\ur}{\hat{r}}
+\newcommand{\utheta}{\hat{\theta}}
+\newcommand{\uphi}{\hat{\varphi}}
+
+% Calculus: \derivative[order]{function}{variable}
+\newcommand{\derivative}[3][]{\frac{\mathrm{d}^{#1}#2}{\mathrm{d}#3^{#1}}}
+\newcommand{\pderivative}[3][]{\frac{\partial^{#1}#2}{\partial#3^{#1}}}
+\newcommand{\differential}[1]{\,\mathrm{d}#1}
+
+% Fourier transform: \F[subscript]{function}
+\newcommand{\F}[2][]{\mathcal{F}_{#1}\left\{#2\right\}}
+\newcommand{\invF}[2][]{\mathcal{F}^{-1}_{#1}\left\{#2\right\}}
+
+% Number sets
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\KK}{\mathbb{K}}
+\newcommand{\QQ}{\mathbb{Q}}
+
+% Real and imaginary parts (upright font)
+\DeclareMathOperator{\real}{Re}
+\DeclareMathOperator{\imag}{Im}
+
+% Theorem-like environments: a rule above and below, bold title on its own line.
+% \novabox{name}{English name}{Spanish name}{body font}
+\newcommand{\novabox}[4]{%
+  \newcounter{#1}%
+  \expandafter\newcommand\csname nova@#1name\endcsname{\nova@if@es{#3}{#2}}%
+  \newenvironment{#1}[1][]{%
+    \refstepcounter{#1}\par\addvspace{10pt}%
+    \noindent{\color{#1color}\rule{\linewidth}{0.6pt}}\par\nopagebreak\vspace{4pt}%
+    \noindent{\color{#1color}\bfseries\csname nova@#1name\endcsname\ \csname the#1\endcsname
+      \def\nova@tmp{##1}\ifx\nova@tmp\@empty\else\ (##1)\fi}\par\nopagebreak\smallskip
+    #4}%
+  {\par\vspace{4pt}\noindent{\color{#1color}\rule{\linewidth}{0.6pt}}\par\addvspace{10pt}}}
+\novabox{theorem}{Theorem}{Teorema}{\itshape}
+\novabox{definition}{Definition}{Definición}{\normalfont}
+\novabox{problem}{Problem}{Problema}{\normalfont}
+
+% Names for cleveref, if it is already loaded
+\AtBeginDocument{%
+  \@ifpackageloaded{cleveref}{%
+    \nova@if@es{%
+      \crefname{theorem}{teorema}{teoremas}\Crefname{theorem}{Teorema}{Teoremas}%
+      \crefname{definition}{definición}{definiciones}\Crefname{definition}{Definición}{Definiciones}%
+      \crefname{problem}{problema}{problemas}\Crefname{problem}{Problema}{Problemas}%
+    }{%
+      \crefname{theorem}{theorem}{theorems}\Crefname{theorem}{Theorem}{Theorems}%
+      \crefname{definition}{definition}{definitions}\Crefname{definition}{Definition}{Definitions}%
+      \crefname{problem}{problem}{problems}\Crefname{problem}{Problem}{Problems}%
+    }}{}}
+
+\endinput

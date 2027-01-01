@@ -1,0 +1,42 @@
+% novacolors.sty: part of the Nova LaTeX classes and packages
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, version 1.3c or (at your option) any later
+% version: https://www.latex-project.org/lppl.txt
+% LPPL maintenance status: maintained. Current Maintainer: Nova
+% This work consists of the files listed in MANIFEST.txt.
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{novacolors}[2027/01/01 Sequential palettes for Nova]
+% Loads: xcolor (dvipsnames).
+% Defines four colors per palette (samples at 0, 1/3, 2/3 and 1): viridis0..3,
+% plasma0..3, inferno0..3, magma0..3, cividis0..3.
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\RequirePackage{xcolor}
+
+\definecolor{viridis0}{HTML}{440154}
+\definecolor{viridis1}{HTML}{31688E}
+\definecolor{viridis2}{HTML}{35B779}
+\definecolor{viridis3}{HTML}{FDE725}
+
+\definecolor{plasma0}{HTML}{0D0887}
+\definecolor{plasma1}{HTML}{9C179E}
+\definecolor{plasma2}{HTML}{ED7953}
+\definecolor{plasma3}{HTML}{F0F921}
+
+\definecolor{inferno0}{HTML}{000004}
+\definecolor{inferno1}{HTML}{781C6D}
+\definecolor{inferno2}{HTML}{ED6925}
+\definecolor{inferno3}{HTML}{FCFFA4}
+
+\definecolor{magma0}{HTML}{000004}
+\definecolor{magma1}{HTML}{721F81}
+\definecolor{magma2}{HTML}{F1605D}
+\definecolor{magma3}{HTML}{FCFDBF}
+
+\definecolor{cividis0}{HTML}{00224E}
+\definecolor{cividis1}{HTML}{575D6D}
+\definecolor{cividis2}{HTML}{A59C74}
+\definecolor{cividis3}{HTML}{FEE838}
+
+\endinput

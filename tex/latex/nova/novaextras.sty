@@ -1,0 +1,77 @@
+% novaextras.sty: part of the Nova LaTeX classes and packages
+%
+% This work may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, version 1.3c or (at your option) any later
+% version: https://www.latex-project.org/lppl.txt
+% LPPL maintenance status: maintained. Current Maintainer: Nova
+% This work consists of the files listed in MANIFEST.txt.
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{novaextras}[2027/01/01 Drawing, boxes, code listings and page layout tools]
+% Loads: tikz, pgfplots, tcolorbox, listings, wrapfig, rotating, pdflscape, multicol,
+% dcolumn, graphicx and xcolor.
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\RequirePackage{xcolor,graphicx}
+
+% Drawing and boxes
+\RequirePackage{tikz}
+\AtBeginDocument{%
+  \@ifpackageloaded{babel}{\usetikzlibrary{babel}}{}}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=newest}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+
+% Layout
+\RequirePackage{wrapfig}
+\RequirePackage[figuresleft]{rotating}
+\RequirePackage{pdflscape}
+\RequirePackage{multicol}
+\RequirePackage{dcolumn}
+
+% Python listings with alternating line background
+\RequirePackage{listings}
+\definecolor{codebg}{RGB}{250,250,250}
+\definecolor{codelineodd}{RGB}{245,245,255}
+\definecolor{codelineeven}{RGB}{255,255,255}
+\definecolor{codekeyword}{RGB}{0,0,200}
+\definecolor{codestring}{RGB}{180,0,0}
+\definecolor{codecomment}{RGB}{0,150,0}
+\definecolor{codenumber}{RGB}{120,0,170}
+\definecolor{codeidentifier}{RGB}{30,30,30}
+
+\newcount\nova@linebg
+\lst@AddToHook{EveryPar}{%
+  \ifnum\nova@linebg=0
+    \rlap{\color{codelineodd}\rule[-.3\baselineskip]{\linewidth}{\baselineskip}}%
+    \global\nova@linebg=1
+  \else
+    \rlap{\color{codelineeven}\rule[-.3\baselineskip]{\linewidth}{\baselineskip}}%
+    \global\nova@linebg=0
+  \fi}
+
+\lstdefinestyle{novapython}{
+  language=Python,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{codeidentifier},
+  keywordstyle=\bfseries\color{codekeyword},
+  stringstyle=\color{codestring},
+  commentstyle=\itshape\color{codecomment},
+  numberstyle=\tiny\color{codenumber},
+  numbers=left,
+  numbersep=8pt,
+  frame=single,
+  frameround=tttt,
+  linewidth=\textwidth,
+  showstringspaces=false,
+  breaklines=true,
+  tabsize=4,
+  keepspaces=true,
+  emph={self}, emphstyle=\color{codenumber},
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+           {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+}
+\lstset{style=novapython}
+
+\endinput
